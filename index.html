@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <link rel="website icon" type="png" href="1015.png">
+ 
+  <title>1015 Brilliant Minds Inc.</title>
+  <style>
+    :root {
+      --bg: #e19b89;
+      --bg-dark: #2c2a29;
+      --panel: rgba(255, 255, 255, 0.96);
+      --panel-dark: rgba(248, 244, 239, 0.92);
+      --text: #000;
+      --text-light: #000;
+      --text-dark: #000;
+      --accent: rgb(200, 8, 21);
+      --accent-strong: rgb(165, 7, 18);
+      --border: rgba(74, 61, 48, 0.12);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color:rgb(232, 232, 232);
+      color: var(--text);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding-bottom: 80px;
+    }
+
+ 
+
+    .top-banner .page {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding-bottom: 0;
+    }
+
+    .top-banner-info {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .top-banner-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .top-banner-item span {
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .top-banner-item div {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-banner-item span:first-child {
+      color: #ff6b6b;
+    }
+
+    .top-banner-item div span {
+      color: #fff;
+      font-size: 0.92rem;
+    }
+
+    .top-banner-item strong {
+      color: #ffd700;
+      font-weight: 600;
+    }
+
+    header {
+      padding: 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: #fff;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .brand:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 30% 30%, #f7e4c0 0%, #c39f54 45%, #8c6b35 100%);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.16);
+      display: grid;
+      place-items: center;
+      color: #412b1c;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .brand-logo img {
+      width: auto;
+      height: 30px;
+      display: block;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 0.98rem;
+      line-height: 1.2;
+    }
+
+    .brand-tagline {
+      font-size: 0.8rem;
+      color: rgba(247, 241, 232, 0.78);
+      line-height: 1.2;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    nav a {
+      position: relative;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 6px 0;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 100%;
+      height: 2px;
+      background: #f7d26c;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: #f7d26c;
+      transform: translateY(-1px);
+    }
+
+    nav a:hover::after,
+    nav a:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .request-assistance {
+      padding: 10px 18px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(255,255,255,0.12);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .request-assistance:hover {
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.16);
+    }
+
+    .hero {
+      position: relative;
+      margin: 32px auto 24px;
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      padding: 64px 48px;
+      border-radius: 40px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 34px 80px rgba(0, 0, 0, 0.16);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero-slide {
+      position: relative;
+      border-radius: 36px;
+      overflow: hidden;
+      min-height: 520px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.1);
+      display: grid;
+      align-items: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-slide .slide-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-slide .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.05);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .hero-slide .slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero-slide .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.12));
+      pointer-events: none;
+    }
+
+    .hero-slide .slide-controls {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      z-index: 2;
+    }
+
+    .hero-slide .slide-arrow {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--text);
+      font-size: 1.45rem;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12);
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .hero-slide .slide-arrow:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 1);
+    }
+
+    .hero-slide .slide-pill {
+      display: none;
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.82);
+      padding: 10px 16px;
+      border-radius: 999px;
+      color: var(--text-dark);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+      
+
+    .hero-copy .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(220, 200, 160, 0.18);
+      margin-bottom: 22px;
+      font-size: 0.96rem;
+      letter-spacing: 0.01em;
+      color: var(--text-dark);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0s);
+      will-change: opacity, transform;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-left {
+      transform: translateX(-36px);
+    }
+
+    .reveal-left.active {
+      transform: translateX(0);
+    }
+
+    .reveal-right {
+      transform: translateX(36px);
+    }
+
+    .reveal-right.active {
+      transform: translateX(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal,
+      .reveal-left,
+      .reveal-right,
+      .reveal-scale {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .small-card.active strong,
+      .small-card.active p,
+      .info-panel.active .info-item,
+      .testimonial.active .testimonial-author,
+      .testimonial.active p {
+        animation: none;
+      }
+
+      .contact-form.reveal:not(.active) .field-group,
+      .contact-form.reveal:not(.active) .submit-button {
+        opacity: 1;
+      }
+
+      .contact-card.active .info-card,
+      .contact-card.active .contact-map,
+      .contact-form.active .field-group,
+      .contact-form.active .submit-button {
+        animation: none;
+      }
+
+      .jek,
+      .chat-button,
+      .notification-dot {
+        animation: none;
+      }
+
+      .top-button {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        pointer-events: auto;
+      }
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(3rem, 4vw, 5rem);
+      margin: 0;
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+      max-width: 10ch;
+      color: var(--text);
+    }
+
+    .hero-copy h1 strong {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .hero-copy p {
+      max-width: 700px;
+      margin: 24px 0 0;
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--text-light);
+    }
+
+    .hero-copy .hero-actions {
+      margin-top: 34px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-actions button,
+    .hero-actions .secondary {
+      border: none;
+      border-radius: 999px;
+      padding: 16px 30px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-actions button {
+      background: linear-gradient(135deg, #c40b18 0%, #e01a26 45%, #ba0f16 100%);
+      color: #fff;
+      box-shadow: 0 18px 36px rgba(196, 8, 21, 0.32);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      animation: pulse 4.8s ease-in-out infinite;
+    }
+
+    .hero-actions button::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.18);
+      transform: skewX(-25deg);
+      transition: left 0.6s ease;
+      pointer-events: none;
+    }
+
+    .hero-actions button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 48px rgba(196, 8, 21, 0.44);
+      filter: brightness(1.05);
+    }
+
+    .hero-actions button:hover::after {
+      left: 120%;
+    }
+
+    .hero-actions .secondary {
+      background: rgba(255,255,255,0.72);
+      color: var(--text);
+      border: 1px solid rgba(74, 61, 48, 0.12);
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: translateY(0);
+        box-shadow: 0 18px 36px rgba(196, 8, 21, 0.32);
+      }
+      50% {
+        transform: translateY(-1.5px);
+        box-shadow: 0 22px 48px rgba(196, 8, 21, 0.42);
+      }
+    }
+
+    .hero-panel {
+      padding: 28px;
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(18px);
+      display: grid;
+      gap: 20px;
+      min-height: 560px;
+      align-content: start;
+    }
+
+    .hero-panel h2 {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(247,241,232,0.82);
+    }
+
+    .hero-panel,
+    .small-card,
+    .info-panel,
+    .testimonial,
+    .contact-card,
+    .contact-form,
+    .step-item {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .step-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      padding: 18px 18px 18px 16px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      align-items: center;
+    }
+
+    .step-index {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      color: var(--accent-strong);
+      font-weight: 700;
+    }
+
+    .step-item h3 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text-light);
+    }
+
+    .step-item p {
+      margin: 6px 0 0;
+      font-size: 0.95rem;
+      color: rgba(247,241,232,0.72);
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .cta-row button,
+    .cta-row .secondary {
+      flex: 1;
+      min-width: 130px;
+      border: none;
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cta-row button {
+      background: var(--accent);
+      color: var(--bg-dark);
+    }
+
+    .cta-row .secondary {
+      background: rgba(255,255,255,0.08);
+      color: var(--text-light);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    section {
+      max-width: 1120px;
+      margin: 56px auto 0;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-end;
+      margin-bottom: 24px;
+      color: var(--text-light);
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 1;
+    }
+
+    .grid-3 {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+    }
+
+    .card:has(.apply-button) {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .card:has(.apply-button) .apply-button {
+      margin-top: auto;
+    }
+
+    .card {
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      color: var(--text);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card.dark {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .apply-button {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      width: 100%;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transform: none;
+      scale: 1;
+      animation: none;
+      box-sizing: border-box;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .apply-button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .apply-button:hover,
+    .apply-button:focus-visible,
+    .apply-button.primary:hover,
+    .apply-button.primary:focus-visible {
+      transform: none;
+      scale: 1;
+      animation: none;
+      background: var(--accent-strong);
+      box-shadow: 0 4px 14px rgba(200, 8, 21, 0.35);
+    }
+
+    .card:has(.apply-button):hover {
+      transform: none;
+      box-shadow: var(--shadow);
+    }
+
+    .hover-swap {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      display: block;
+      width: 100%;
+    }
+
+    .hover-swap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .hover-swap img.back {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+
+    .hover-swap:hover img.front {
+      opacity: 0;
+      transform: scale(1.05);
+    }
+
+    .hover-swap:hover img.back {
+      opacity: 1;
+    }
+
+    .requirements-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      padding: 28px 16px 14px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.75) 70%, transparent 100%);
+      color: #fff;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      pointer-events: none;
+    }
+
+    .hover-swap:hover .requirements-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .requirements-overlay strong {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: #f7d26c;
+    }
+
+    .requirements-overlay ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.78rem;
+      line-height: 1.55;
+    }
+
+    .requirements-overlay li + li {
+      margin-top: 2px;
+    }
+
+    .card p {
+      margin: 14px 0 0;
+      line-height: 1.8;
+      color: inherit;
+    }
+
+    .small-card {
+      display: grid;
+      gap: 12px;
+      padding: 20px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .small-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 52px rgba(0, 0, 0, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .small-card.active strong {
+      animation: sectionItemIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+
+    .small-card.active p {
+      animation: sectionItemIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+    }
+
+    .small-card strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .small-card p {
+      margin: 0;
+      color: #5c4a36;
+    }
+
+    .stacked-info {
+      display: grid;
+      gap: 18px;
+    }
+
+    .info-panel {
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .info-panel:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 52px rgba(0, 0, 0, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .info-panel.active .info-item {
+      animation: sectionItemIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(0.1s + var(--item-index, 0) * 0.06s);
+    }
+
+    .info-panel h3 {
+      margin: 0 0 16px;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #5f4b3e;
+    }
+
+    .info-row {
+      display: grid;
+      gap: 12px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .info-item:hover {
+      transform: translateX(5px);
+      background: rgba(200, 8, 21, 0.06);
+      border-color: rgba(200, 8, 21, 0.15);
+    }
+
+    .info-item span {
+      font-size: 0.9rem;
+      color: rgba(247, 241, 232, 0.7);
+    }
+
+    .info-item strong {
+      font-size: 0.98rem;
+      color: var(--text-light);
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .badge {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(244, 201, 112, 0.08);
+      color: var(--text-light);
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .testimonial {
+      padding: 28px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .testimonial:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 52px rgba(0, 0, 0, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .testimonial.active .testimonial-author {
+      animation: sectionItemIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+    }
+
+    .testimonial.active p {
+      animation: sectionItemIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+    }
+
+    .testimonial:hover .avatar {
+      transform: scale(1.08);
+    }
+
+    #services .card.dark {
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    #services .card.dark:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 52px rgba(0, 0, 0, 0.12);
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.94);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0s);
+    }
+
+    .reveal-scale.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @keyframes sectionItemIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .small-card:not(.active) strong,
+    .small-card:not(.active) p,
+    .info-panel:not(.active) .info-item,
+    .testimonial:not(.active) .testimonial-author,
+    .testimonial:not(.active) p,
+    .contact-card:not(.active) .info-card,
+    .contact-card:not(.active) .contact-map,
+    .contact-form:not(.active) .field-group,
+    .contact-form:not(.active) .submit-button {
+      animation: none;
+    }
+
+    .testimonial-author {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #d9c19b;
+      display: grid;
+      place-items: center;
+      color: #4f3b2b;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      transition: transform 0.3s ease;
+    }
+
+    .testimonial-author div {
+      line-height: 1.35;
+    }
+
+    .testimonial-author strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--text-light);
+    }
+
+    .testimonial-author small {
+      color: #7a664f;
+    }
+
+    .testimonial p {
+      margin: 0;
+      color: #5d4c3d;
+      line-height: 1.9;
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-card,
+    .contact-form {
+      border-radius: 34px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 44px rgba(0, 0, 0, 0.08);
+      padding: 28px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .contact-card:hover,
+    .contact-form:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 52px rgba(0, 0, 0, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .contact-card.active .info-card {
+      animation: contactItemIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .contact-card.active .info-card:nth-child(1) {
+      animation-delay: 0.12s;
+    }
+
+    .contact-card.active .info-card:nth-child(2) {
+      animation-delay: 0.22s;
+    }
+
+    .contact-card .contact-map {
+      display: block;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    .contact-card.active .contact-map {
+      animation: contactMapIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+    }
+
+    .contact-card:hover .contact-map {
+      transform: scale(1.03);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14);
+    }
+
+    .contact-form.reveal:not(.active) .field-group,
+    .contact-form.reveal:not(.active) .submit-button {
+      opacity: 0;
+    }
+
+    .contact-form.active .field-group,
+    .contact-form.active .submit-button {
+      animation: contactFieldIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .contact-form.active .field-group:nth-child(1) { animation-delay: 0.2s; }
+    .contact-form.active .field-group:nth-child(2) { animation-delay: 0.28s; }
+    .contact-form.active .field-group:nth-child(3) { animation-delay: 0.36s; }
+    .contact-form.active .field-group:nth-child(4) { animation-delay: 0.44s; }
+    .contact-form.active .field-group:nth-child(5) { animation-delay: 0.52s; }
+    .contact-form.active .submit-button { animation-delay: 0.62s; }
+
+    @keyframes contactItemIn {
+      from {
+        opacity: 0;
+        transform: translateX(-18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes contactMapIn {
+      from {
+        opacity: 0;
+        transform: scale(0.94);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes contactFieldIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .contact-card .info-card {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .contact-card .info-card span {
+      display: block;
+      color: red;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .contact-card .info-card strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--text-light);
+    }
+
+    .map {
+      height: 320px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(244, 201, 112, 0.14) 0%, rgba(183, 157, 114, 0.12) 100%);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .map::before {
+      content: "Map preview";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: rgba(45, 29, 17, 0.74);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.4;
+    }
+
+    .contact-form form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.95rem;
+      color: red;
+      font-weight: 700;
+    }
+
+    .field-group input,
+    .field-group textarea,
+    .field-group select {
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid rgba(41, 25, 14, 0.16);
+      background: rgba(255,255,255,0.92);
+      color: #3f2d25;
+      padding: 16px 18px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .field-group input:focus,
+    .field-group textarea:focus,
+    .field-group select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(200, 8, 21, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .field-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .submit-button {
+      margin-top: 8px;
+      border: none;
+      border-radius: 18px;
+      padding: 18px 22px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+      background: var(--accent);
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-2px);
+      background: var(--accent-strong);
+      box-shadow: 0 12px 28px rgba(200, 8, 21, 0.35);
+    }
+
+    .submit-button:active {
+      transform: translateY(0);
+    }
+
+    footer {
+      margin-top: 52px;
+      display: grid;
+      gap: 18px;
+      padding: 36px 0 20px;
+      color: #fff;
+      background-color: var(--accent);
+      border-top: 1px solid rgba(255,255,255,0.18);
+      box-shadow: var(--shadow);
+    }
+
+    .footer-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 28px;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      align-items: start;
+    }
+
+    .footer-brand {
+      display: grid;
+      gap: 12px;
+    }
+
+    .footer-brand .brand {
+      gap: 10px;
+    }
+
+    .footer-brand strong {
+      display: block;
+      font-size: 0.98rem;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .footer-brand p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.65;
+      font-size: 0.92rem;
+      max-width: 36ch;
+    }
+
+    .quick-links a {
+      display: block;
+      text-decoration: none;
+      color: #fff;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+    }
+
+    .quick-links a:hover,
+    .quick-links a:focus-visible {
+      color: #f7d26c;
+      transform: translateX(4px);
+    }
+
+    .footer-contact {
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .footer-contact strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #fff;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .footer-contact a {
+      transition: color 0.25s ease, opacity 0.25s ease;
+    }
+
+    .footer-contact a:hover,
+    .footer-contact a:focus-visible {
+      color: #f7d26c;
+      opacity: 0.95;
+    }
+
+    .footer-copy {
+      margin-top: 18px;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .top-button,
+    .chat-button {
+      position: fixed;
+      right: 24px;
+      width: 50px;
+      height: 50px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(200, 8, 21, 0.4);
+      transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease,
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+      z-index: 20;
+    }
+
+    .top-button:hover,
+    .chat-button:hover {
+      transform: translateY(-3px);
+      background: var(--accent-strong);
+      box-shadow: 0 14px 32px rgba(200, 8, 21, 0.5);
+    }
+
+    .top-button {
+      bottom: 92px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      pointer-events: none;
+    }
+
+    .top-button.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .top-button.visible:hover {
+      transform: translateY(-3px);
+    }
+
+    .chat-button {
+      bottom: 24px;
+      animation: fabBounceIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+    }
+
+    .notification-dot {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f7d26c;
+      box-shadow: 0 0 0 4px rgba(247, 210, 108, 0.25);
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes headerSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fabBounceIn {
+      from {
+        opacity: 0;
+        transform: scale(0.85) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes dotPulse {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.2);
+      }
+    }
+
+    @media (max-width: 1040px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel,
+      .contact-grid {
+        min-height: auto;
+      }
+
+      .grid-3,
+      .poster-grid,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card:hover,
+    .small-card:hover,
+    .hero-panel:hover,
+    .card:hover,
+    .small-card:hover,
+    .info-panel:hover,
+    .testimonial:hover,
+    .contact-card:hover,
+    .contact-form:hover,
+    .poster-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.14);
+      border-color: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        width: min(100%, calc(100% - 20px));
+      }
+
+      .top-banner .page {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .top-banner-info {
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .top-banner-item {
+        font-size: 0.85rem;
+      }
+
+      .request-assistance {
+        width: 100%;
+      }
+
+      .hero-copy h1 {
+        font-size: 3.6rem;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .cta-row {
+        flex-direction: column;
+      }
+
+      .top-button,
+      .chat-button {
+        right: 16px;
+      }
+    }
+    .jek {
+      background-color: var(--accent);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      animation: headerSlideDown 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .jek .page {
+      padding-bottom: 0;
+    }
+    img {
+      border-radius:20px;
+    }
+
+
+    .btn-pulse {
+      background-color: #3498db;
+      color: white;
+      animation: btn-pulse-scale 0.5s infinite;
+    }
+
+    @keyframes btn-pulse-scale {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+    }
+    
+  </style>
+</head>
+<body>
+    <div class="jek">
+  
+  <div class="page">
+    <header>
+      <a class="brand">
+        <span class="brand-logo"><img src="1015.png" alt="1015 Brilliant Minds logo"></span>
+        <div>
+          <div class="brand-title">1015 Brilliant Minds Inc.</div>
+          <div class="brand-tagline">Manpower Corporation</div>
+        </div>
+      </a>
+      
+      <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#deployment">Deployment</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      
+    </header>
+
+</div> 
+</div>
+    
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Discover Your Dream Job Abroad!</div>
+          <h1>Let's embark on this <strong style="color: red;">Journey Together</strong></h1>
+          <p>Explore the possibilities with 1015 Brilliant Minds Inc. and let us be your strategic
+partner. We invite you to discover how we can unlock the full potential of your
+journey.</p>
+          <div class="hero-actions">
+           <button class="btn btn-pulse">Pulse Animation</button>
+            <a class="secondary" href="#about">About the Agency</a>
+          </div>
+        </div>
+        <div class="hero-slide">
+          <div class="slide-wrapper">
+            <img src="h1.jpg" alt="Hero journey slide 1" class="slide active" />
+            <img src="h2.jpg" alt="Hero journey slide 2" class="slide" />
+            <img src="h3.jpg" alt="Hero journey slide 3" class="slide" />
+            <img src="h4.jpg" alt="Hero journey slide 4" class="slide" />
+            <div class="slide-overlay"></div>
+          </div>
+          <div class="slide-controls">
+            <button class="slide-arrow prev" aria-label="Previous slide">‹</button>
+            <button class="slide-arrow next" aria-label="Next slide">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="section-heading">
+          <div>
+            <span style="font-size:0.95rem;letter-spacing:0.14em;text-transform:uppercase;color:red;">About us</span>
+            <h2>Professional recruitment with a human first approach.</h2>
+          </div>
+        </div>
+        <div class="grid-3" style="grid-template-columns: 1.4fr 0.8fr;">
+          <div style="display:grid;gap:20px;">
+            <div class="small-card">
+              <strong>Integrity & Compliance</strong>
+              <p>At 1015 Brilliant Minds, we are more than just a recruitment agency; we are a bridge to endless opportunities for Filipino talents who aspire to work abroad. Accredited by the Philippine Overseas Employment Administration (POEA), we specialize in connecting skilled individuals with reputable international employers across various industries.
+
+</p>
+            </div>
+            <div class="small-card">
+              <strong>Our Partnership</strong>
+              <p>We are proud to partner with esteemed employers worldwide who share our vision of harnessing Filipino talent. Through these partnerships, we facilitate mutually beneficial collaborations that drive organizational growth and individual advancement.</p>
+            </div>
+            <div class="small-card">
+              <strong>Why 1015?</strong>
+              <p>Expertise: With years of experience in the recruitment industry and in-depth knowledge of international labor markets, we are well-equipped to navigate the complexities of overseas employment.
+
+Ethical Practices: We adhere to the highest ethical standards in all our dealings, ensuring transparency, fairness, and integrity throughout the recruitment process.
+
+Personalized Service: We understand that each candidate and employer is unique, which is why we provide personalized support and guidance tailored to individual needs.
+
+Continuous Support: Our commitment doesn't end with placement. We provide ongoing support to both candidates and employers, fostering long-term relationships built on trust and mutual success.
+
+</p>
+            </div>
+          </div>
+          <div class="info-panel">
+            <div class="info-panel-content">
+              <h3>Company Details</h3>
+              <div class="info-row">
+                <div class="info-item">
+                 <img src="office-building.png" alt="Email icon" style="width:32px;height:32px;background:rgba(207,161,73,0.15);border-radius:12px;padding:4px;" />
+                    
+                    <strong>1015 Brilliant Minds Inc.</strong>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <img src="placeholder.png" alt="Email icon" style="width:32px;height:32px;background:rgba(207,161,73,0.15);border-radius:12px;padding:4px;" />
+                  <div>
+                    <span></span>
+                    <strong>Unit 202 and 203 (2F) DLR BUILDING NO.1337 A . MABINI Street,, Ermita, Philippines, 1000</strong>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <img src="communication.png" alt="Email icon" style="width:32px;height:32px;background:rgba(207,161,73,0.15);border-radius:12px;padding:4px;" />
+                  <div>
+                    <span></span>
+                    <strong>brilliantmindsinc1015@gmail.com</strong>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <img src="tik-tok.png" alt="TikTok icon" style="width:32px;height:32px;background:rgba(207,161,73,0.15);border-radius:12px;padding:4px;" />
+                  <div>
+                    <span></span>
+                    <strong>1015_brilliantmindsinc</strong>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <img src="facebook.png" alt="Facebook icon" style="width:32px;height:32px;background:rgba(207,161,73,0.15);border-radius:12px;padding:4px;" />
+                  <div>
+                    <span></span>
+                    <strong>1015 Brilliant Minds Inc.</strong>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <img src="instagram.png" alt="Instagram icon" style="width:32px;height:32px;background:rgba(207,161,73,0.15);border-radius:12px;padding:4px;" />
+                  <div>
+                    <span></span>
+                    <strong>1015brilliantmindsinc</strong>
+                  </div>
+                </div>
+                 <div class="info-item">
+                  <img src="telephone.png" alt="Phone icon" style="width:32px;height:32px;background:rgba(207,161,73,0.15);border-radius:12px;padding:4px;" />
+                  <div>
+                    <span></span>
+                    <strong>0926 061 6965</strong>
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services">
+        <div class="section-heading">
+          <div>
+            <span style="font-size:0.95rem;letter-spacing:0.14em;text-transform:uppercase;color:red;">Our values</span>
+            <h2>Your success starts with clear, honest guidance.</h2>
+          </div>
+        </div>
+        <div class="grid-3" style="grid-template-columns: 1.4fr 0.8fr;">
+          <div class="card dark">
+            <h3>Our Values</h3>
+            <p>Our mission is simple yet profound: to empower Filipino professionals to realize their dreams of international employment while providing unparalleled service to our clients and partners. We believe in creating win-win scenarios where both job seekers and employers thrive.</p>
+          </div>
+          <div class="card dark">
+            <h3>Commitment to Excellence</h3>
+            <p>With a commitment to excellence ingrained in our ethos, we meticulously match candidates with positions that align with their skills, qualifications, and aspirations. Our rigorous screening process ensures that both employers and job seekers find the perfect fit.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="deployment">
+        <div class="section-heading">
+          <div>
+            <span style="font-size:0.95rem;letter-spacing:0.14em;text-transform:uppercase;color:red;">Deployment tracks</span>
+            <h2>Current deployment categories</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card dark">
+            <div class="hover-swap">
+              <img class="front" src="con1.png" alt="Domestic Helper" />
+              <img class="back" src="second-domestic-helper.jpg" alt="Domestic Helper alternate" />
+              <div class="requirements-overlay">
+                <strong>Requirements</strong>
+                <ul>
+                  <li>Female</li>
+                  <li>24 – 42 years old</li>
+                  <li>First-timers & ex-abroad</li>
+                  <li>Resume with picture</li>
+                </ul>
+              </div>
+            </div>
+            <p style="margin: 16px 0 6px; text-transform: uppercase; font-size:0.82rem; color:#e42c2c;">Saudi</p>
+            <h3>Domestic Helper</h3>
+            <p>Processing & guidance for qualified applicants.</p>
+            
+            <button class="apply-button primary" type="button" data-target="#contact">Apply Now</button>
+          </div>
+          <div class="card dark">
+            <div class="hover-swap">
+              <img class="front" src="con2.png" alt="CCTV Operator" />
+              <img class="back" src="CCTV-Operator-Course.jpg" alt="CCTV Operator alternate" />
+              <div class="requirements-overlay">
+                <strong>Requirements</strong>
+                <ul>
+                  <li>Male</li>
+                  <li>24 – 38 years old</li>
+                  <li>Passport holder & college graduate</li>
+                  <li>Resume with picture</li>
+                  <li>Hard working, willing to be trained in Dubai</li>
+                </ul>
+              </div>
+            </div>
+            <p style="margin: 16px 0 6px; text-transform: uppercase; font-size:0.82rem; color:#e42c2c;">Saudi</p>
+            <h3>CCTV Operator</h3>
+            <p>Verified roles across technical and professional fields.</p>
+            <button class="apply-button" type="button" data-target="#contact">Apply Now</button>
+          </div>
+          <div class="card dark">
+            <div class="hover-swap">
+              <img class="front" src="con3.png" alt="Cleaners" />
+              <img class="back" src="happy-cleaners-stacking-hands-picture-id611175238.jpg" alt="Cleaners alternate" />
+              <div class="requirements-overlay">
+                <strong>Requirements</strong>
+                <ul>
+                  <li>Female and male</li>
+                  <li>24 – 38 years old</li>
+                  <li>Passport holder (3 yrs up validity)</li>
+                  <li>Resume with picture</li>
+                  <li>Hard working</li>
+                  <li>Willing to be assigned in hotel, airport & hospital</li>
+                </ul>
+              </div>
+            </div>
+            <p style="margin: 16px 0 6px; text-transform: uppercase; font-size:0.82rem; color:#e42c2c;">Saudi</p>
+            <h3>Cleaners</h3>
+            <p>Construction and trade roles.</p>
+            <button class="apply-button" type="button" data-target="#contact">Apply Now</button>
+          </div>
+        </div>
+      </section>
+
+      
+      <section>
+        <div class="section-heading">
+          <div>
+            <span style="font-size:0.95rem;letter-spacing:0.14em;text-transform:uppercase;color:red;">Success Stories</span>
+            <h2>Real journeys start with one inquiry.</h2>
+          </div>
+        </div>
+        <div class="testimonial-grid">
+          <article class="testimonial">
+            <div class="testimonial-author">
+              <span class="avatar">J</span>
+              <div>
+                <strong>Joel Barbero</strong>
+                <small>Deployed • Skilled Worker</small>
+              </div>
+            </div>
+            <p>“The steps were clear and organized. I always knew what document to prepare next. The support made the process less stressful.”</p>
+          </article>
+          <article class="testimonial">
+            <div class="testimonial-author">
+              <span class="avatar">M</span>
+              <div>
+                <strong>Monica Pelonio</strong>
+                <small>Job Offer • Professional</small>
+              </div>
+            </div>
+            <p>“They responded quickly and explained everything in simple terms. I appreciate the guidance and reminders.”</p>
+          </article>
+          <article class="testimonial">
+            <div class="testimonial-author">
+              <span class="avatar">R</span>
+              <div>
+                <strong>Marissa Del Mundo</strong>
+                <small>Inquiry • First-time OFW</small>
+              </div>
+            </div>
+            <p>“I was new to the process, but they guided me step-by-step. Now I’m confident and ready for the next stage.”</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top: 60px;">
+        <div class="section-heading">
+          <div>
+            <span style="font-size:0.95rem;letter-spacing:0.14em;text-transform:uppercase;color:red;">Contact</span>
+            <h2>Request a free consultation & inquiry.</h2>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="info-card">
+              <span>Email</span>
+              <strong>
+brilliantmindsinc1015@gmail.com</strong>
+            </div>
+            <div class="info-card">
+              <span>Office Address</span>
+              <strong>
+Unit 202 and 203 (2F) DLR BUILDING NO.1337 A . MABINI Street,, Ermita, Philippines, 1000</strong>
+            </div>
+           <img class="contact-map" src="b.png" alt="Office location map" />
+          </div>
+          <div class="contact-form">
+            <form id="inquiryForm">
+              <div class="field-group">
+                <label style="color: black;">Full Name</label>
+                <input id="name" name="name" type="text" placeholder="Your name" required />
+              </div>
+              <div class="field-group">
+                <label style="color: black;">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@gmail.com" required />
+              </div>
+              <div class="field-group">
+                <label style="color: black;">Preferred Role</label>
+                <select id="role" name="role" required>
+                  <option>Domestic Helper</option>
+                  <option>CCTV Operator</option>
+                  <option>Cleaners</option>
+                  
+                </select>
+              </div>
+              <div class="field-group">
+                <label style="color: black;">Destination</label>
+                <select id="destination" name="destination" required>
+                  <option>Saudi</option>
+                  <option>UAE</option>
+                 
+                </select>
+              </div>
+              <div class="field-group">
+                <label style="color: black;">Message</label>
+                <textarea id="message" name="message" placeholder="Tell us your experience, documents ready, and preferred timeline..." required></textarea>
+              </div>
+              <button type="submit" class="submit-button"><p style="color: white;">Send Inquiry</p></button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand">
+              <span class="brand-logo"><img src="1015.png" alt="1015 Brilliant Minds logo"></span>
+              <strong>1015 Brilliant Minds Inc.</strong>
+            </a>
+            <p>DMW-licensed recruitment assistance and applicant guidance for overseas opportunities.</p>
+          </div>
+          <div class="quick-links">
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#deployment">Deployment</a>
+            <a href="#jobs">Jobs</a>
+          </div>
+          <div class="footer-contact">
+            <strong>
+Unit 202 and 203 (2F) DLR BUILDING NO.1337 A . MABINI Street,, Ermita, Philippines, 1000  </strong>
+            <a href="mailto:brilliantmindsinc1015@gmail.com" style="color:#fff; text-decoration:none;">brilliantmindsinc1015@gmail.com</a>
+          </div>
+        </div>
+        <p class="footer-copy">© 2026 1015 Brilliant Minds Inc. All rights reserved.</p>
+        </div>
+      </footer>
+
+      <button class="top-button" aria-label="Scroll to top">↑</button>
+      <button class="chat-button" aria-label="Open chat">
+        💬
+        <span class="notification-dot"></span>
+      </button>
+    </div>
+  </div>
+  <script>
+    const buttons = document.querySelectorAll('[data-target]');
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const target = document.querySelector(button.dataset.target);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    const topButton = document.querySelector('.top-button');
+    if (topButton) {
+      topButton.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      const toggleTopButton = () => {
+        topButton.classList.toggle('visible', window.scrollY > 320);
+      };
+
+      toggleTopButton();
+      window.addEventListener('scroll', toggleTopButton, { passive: true });
+    }
+
+    const form = document.getElementById('inquiryForm');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const values = Object.fromEntries(data.entries());
+      alert(`Inquiry submitted successfully!\n\nName: ${values.name}\nEmail: ${values.email}\nRole: ${values.role}\nDestination: ${values.destination}`);
+      form.reset();
+    });
+
+    const slides = Array.from(document.querySelectorAll('.hero-slide .slide'));
+    const pill = document.querySelector('.hero-slide .slide-pill');
+    const prevButton = document.querySelector('.hero-slide .prev');
+    const nextButton = document.querySelector('.hero-slide .next');
+    let currentSlide = 0;
+    let slideTimer;
+
+    const updateSlide = (index) => {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+      if (pill) pill.textContent = `${index + 1} / ${slides.length}`;
+      currentSlide = index;
+    };
+
+    const showNext = () => updateSlide((currentSlide + 1) % slides.length);
+    const showPrev = () => updateSlide((currentSlide - 1 + slides.length) % slides.length);
+    const startSlideTimer = () => {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(showNext, 4200);
+    };
+
+    if (prevButton && nextButton && slides.length) {
+      prevButton.addEventListener('click', () => {
+        showPrev();
+        startSlideTimer();
+      });
+
+      nextButton.addEventListener('click', () => {
+        showNext();
+        startSlideTimer();
+      });
+
+      startSlideTimer();
+    }
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('active', entry.isIntersecting);
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: '0px 0px -6% 0px',
+      }
+    );
+
+    const observeReveal = (element, delay = 0) => {
+      element.style.setProperty('--reveal-delay', `${delay}s`);
+      element.classList.add('reveal');
+      revealObserver.observe(element);
+    };
+
+    document.querySelectorAll('.section-heading').forEach((heading) => {
+      observeReveal(heading, 0);
+    });
+
+    const contactCard = document.querySelector('#contact .contact-card');
+    const contactFormBox = document.querySelector('#contact .contact-form');
+
+    if (contactCard) {
+      contactCard.classList.add('reveal', 'reveal-left');
+      revealObserver.observe(contactCard);
+    }
+
+    if (contactFormBox) {
+      contactFormBox.classList.add('reveal', 'reveal-right');
+      contactFormBox.style.setProperty('--reveal-delay', '0.18s');
+      revealObserver.observe(contactFormBox);
+    }
+
+    const observeSectionReveal = (element, variant, delay) => {
+      element.style.setProperty('--reveal-delay', `${delay}s`);
+      element.classList.add('reveal', variant);
+      revealObserver.observe(element);
+    };
+
+    document.querySelectorAll('#about .small-card').forEach((card, index) => {
+      observeSectionReveal(card, 'reveal-left', index * 0.1);
+    });
+
+    const aboutPanel = document.querySelector('#about .info-panel');
+    if (aboutPanel) {
+      aboutPanel.querySelectorAll('.info-item').forEach((item, index) => {
+        item.style.setProperty('--item-index', index);
+      });
+      observeSectionReveal(aboutPanel, 'reveal-right', 0.28);
+    }
+
+    document.querySelectorAll('#services .card.dark').forEach((card, index) => {
+      observeSectionReveal(card, index === 0 ? 'reveal-left' : 'reveal-right', index * 0.14);
+    });
+
+    document.querySelectorAll('#deployment .card.dark').forEach((card, index) => {
+      card.style.setProperty('--reveal-delay', `${index * 0.12}s`);
+      card.classList.add('reveal-scale');
+      revealObserver.observe(card);
+    });
+
+    document.querySelectorAll('.testimonial-grid .testimonial').forEach((item, index) => {
+      observeReveal(item, index * 0.12);
+    });
+
+    const heroCopy = document.querySelector('.hero-copy');
+    const heroSlide = document.querySelector('.hero-slide');
+    if (heroCopy) {
+      observeSectionReveal(heroCopy, 'reveal-left', 0);
+    }
+    if (heroSlide) {
+      observeSectionReveal(heroSlide, 'reveal-right', 0.15);
+    }
+
+    document.querySelectorAll('.footer-brand, .quick-links, .footer-contact, .footer-copy').forEach((block, index) => {
+      observeReveal(block, index * 0.1);
+    });
+  </script>
+  
+</body>
+</html>
